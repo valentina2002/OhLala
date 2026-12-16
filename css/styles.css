@@ -911,3 +911,83 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   .cine__pills .pill--lg { flex: 1 1 0; min-width: 0; text-align: center; line-height: 1.3; }
 }
 .at-footer .sticky-buy { transform: translateY(110%) !important; }
+
+/* =====================================================================
+   Phase 5 — Catalog tabs, brand editorial, how to order
+   ===================================================================== */
+.catalog__head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.catalog__title { margin: 0; font: 400 clamp(34px, 4vw, 52px)/1 var(--serif); text-transform: uppercase; letter-spacing: .04em; }
+.catalog__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.catalog__tabs button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--choco);
+  transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.catalog__tabs button:hover { border-color: var(--choco); }
+.catalog__tabs button:active { transform: scale(.97); }
+.catalog__tabs button[aria-selected="true"] { background: var(--choco); border-color: var(--choco); color: var(--ivory); }
+.catalog__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.catalog__grid .card__media { aspect-ratio: 3 / 4; }
+.catalog__grid.is-swap .card { animation: riseIn .5s var(--ease-out) both; }
+.catalog__grid.is-swap .card:nth-child(2) { animation-delay: .04s; }
+.catalog__grid.is-swap .card:nth-child(3) { animation-delay: .08s; }
+.catalog__grid.is-swap .card:nth-child(4) { animation-delay: .12s; }
+.catalog__grid.is-swap .card:nth-child(5) { animation-delay: .16s; }
+
+.editorial { padding: 24px 0 88px; background: linear-gradient(180deg, transparent 0%, rgba(215, 185, 169, .22) 30%, rgba(215, 185, 169, .22) 100%); }
+.editorial__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto; gap: 28px 48px; align-items: start; }
+.editorial__main { grid-row: 1 / 3; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.editorial__main img, .editorial__detail img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+.editorial__main:hover img, .editorial__detail:hover img { transform: scale(1.03); }
+.editorial__copy { padding-top: 40px; }
+.editorial__copy .eyebrow { justify-content: flex-end; text-align: right; }
+.editorial__word { margin: 0 0 26px; text-align: right; font: 400 clamp(64px, 9vw, 140px)/.9 var(--serif); letter-spacing: .04em; color: var(--choco); white-space: nowrap; }
+.editorial__mono { display: inline-block; width: .42em; height: .5em; margin: 0 .08em; vertical-align: .08em; background: var(--rose);
+  -webkit-mask: url(../img/monogram.svg) center / contain no-repeat; mask: url(../img/monogram.svg) center / contain no-repeat; }
+.editorial__text { max-width: 440px; margin-left: auto; }
+.editorial__text p { margin: 0 0 22px; line-height: 1.75; }
+.editorial__text strong { font-weight: 600; }
+.editorial__detail { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+
+.howto__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: none; }
+.howto__step { position: relative; padding: 34px 28px 30px; border: 1px solid var(--line); background: rgba(255, 255, 255, .35); transition: transform .3s var(--ease-out), box-shadow .3s; }
+.howto__step:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(59, 33, 24, .35); }
+.howto__num { position: absolute; top: 18px; right: 22px; font: italic 400 34px/1 var(--serif); color: var(--rose); opacity: .7; }
+.howto__step svg { width: 30px; height: 30px; fill: none; stroke: var(--choco); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 18px; }
+.howto__step h3 { margin: 0 0 8px; font: 400 24px/1.15 var(--serif); }
+.howto__step p { margin: 0; font-size: 14px; line-height: 1.6; opacity: .8; }
+
+@media (max-width: 1080px) {
+  .catalog__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .catalog__grid .card:nth-child(n+4) { display: none; }
+}
+@media (max-width: 760px) {
+  .catalog__head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .catalog__title { text-align: center; font-size: 30px; }
+  .catalog__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -24px; padding: 0 24px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .catalog__tabs::-webkit-scrollbar { display: none; }
+  .catalog__tabs button { flex: none; }
+  .catalog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .catalog__grid .card:nth-child(n+4) { display: block; }
+  .catalog__grid .card:nth-child(n+5) { display: none; }
+  .catalog__grid .card__quick { left: 8px; right: 8px; bottom: 8px; font-size: 9.5px; letter-spacing: .1em; padding: 9px 4px; white-space: nowrap; }
+  .catalog__grid .card__name { font-size: 11px; letter-spacing: .06em; }
+
+  .editorial { padding: 8px 0 56px; }
+  .editorial__grid { grid-template-columns: 1fr; gap: 22px; }
+  .editorial__main { grid-row: auto; }
+  .editorial__copy { padding-top: 0; order: -1; text-align: center; }
+  .editorial__copy .eyebrow { justify-content: center; text-align: center; }
+  .editorial__word { text-align: center; font-size: 19vw; margin-bottom: 18px; }
+  .editorial__text { margin: 0 auto; }
+  .editorial__detail { display: none; }
+
+  .howto__steps { grid-template-columns: 1fr; gap: 12px; }
+  .howto__step { padding: 24px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; }
+  .howto__step svg { grid-row: 1 / 3; margin: 2px 0 0; }
+  .howto__num { font-size: 26px; top: 16px; right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog__grid.is-swap .card { animation: none; }
+}
+@media (max-width: 760px) {
+  .howto__step h3 { padding-right: 38px; font-size: 21px; }
+  .howto__num { font-size: 22px; top: 14px; right: 14px; }
+}
