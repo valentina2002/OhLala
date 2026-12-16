@@ -1038,3 +1038,7 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   .cine__word { bottom: 46px; }
   .cine__credit { margin-top: 16vw; padding-top: 14px; }
 }
+
+/* Bigger brand logo in the footer */
+.cine .cine__logo .logo__mark { height: 84px; }
+@media (max-width: 760px) { .cine .cine__logo .logo__mark { height: 76px; } .cine__logo { margin-bottom: 4px; } }
