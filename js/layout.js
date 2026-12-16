@@ -105,6 +105,11 @@
       <span class="cine__usd"><span data-i18n="ft.usd"></span>
         <button type="button" class="pill pill--icon cine__top" data-magnetic data-totop aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></span>
     </div>
+    <div class="cine__credit container">
+      <a href="https://valiadigitalex.com" target="_blank" rel="noopener" class="credit" aria-label="Website by VALIA Digital Experiences">
+        <span data-i18n="ft.madeby"></span><span class="credit__logo" role="img" aria-label="VALIA"></span>
+      </a>
+    </div>
   </footer>
   </div>`;
 

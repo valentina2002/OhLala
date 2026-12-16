@@ -1008,4 +1008,18 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   .gw--fill, .gw--glow { -webkit-mask-image: radial-gradient(circle 26vw at var(--x) var(--y), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 75%); mask-image: radial-gradient(circle 26vw at var(--x) var(--y), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 75%); }
   .gw--glow { -webkit-text-stroke-width: 1px; }
 }
-@media (prefers-reduced-motion: reduce) { 
+/* Button symmetry: paired buttons share width and height, labels never wrap */
+.cine__pills .pill--lg { width: 290px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .filters__foot { gap: 10px; }
+  .filters__foot > button { flex: 1 1 0; min-width: 0; height: 48px; padding: 0 10px; white-space: nowrap; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .filters__foot .btn-text { border: 1px solid var(--choco); color: var(--choco); background: transparent; }
+  .cine__pills .pill--lg { width: auto; flex: 1 1 0; min-width: 0; height: 50px; padding: 0 8px; font-size: 10px; letter-spacing: .1em; white-space: nowrap; gap: 0; }
+  .cine__pills .pill--lg svg { display: none; }
+}
+
+/* Agency credit */
+.cine__credit { display: flex; justify-content: center; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); position: relative; z-index: 2; }
+.credit { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: rgba(247, 242, 233, .55); transition: color .3s var(--ease-out); }
+.credit__logo { width: 64px; height: 20px; background: currentColor; -webkit-mask: url(../img/valia.svg) center / contain no-repeat; mask: url(../img/valia.svg) center / contain no-repeat; }
+.credit:hover, .credit:focus-visible { color: #ecc3cd; }
