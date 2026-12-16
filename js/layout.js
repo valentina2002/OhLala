@@ -72,28 +72,41 @@
       <p class="newsletter__msg" id="nlMsg" role="status"></p>
     </div>
   </section>
-  <footer class="footer">
-    <div class="footer__grid container">
-      <div class="footer__brand">
-        <a href="index.html" class="logo logo--footer" aria-label="OH LALA Boutique"><span class="logo__mark" role="img" aria-label="OH LALA Boutique"></span></a>
-        <p data-i18n="ft.tag"></p><p class="footer__muted">Las Vegas, Nevada</p>
+  <div class="cine" id="cine">
+  <footer class="footer cine__footer">
+    <div class="cine__glow" aria-hidden="true"></div>
+    <div class="cine__word" aria-hidden="true">OH LALA</div>
+    <div class="cine__marquee" aria-hidden="true"><div class="cine__track"><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i></div></div>
+    <div class="cine__main container">
+      <h2 class="cine__title" data-i18n-html="ft.ready"></h2>
+      <div class="cine__pills">
+        <a href="shop.html?cat=new" class="pill pill--lg" data-magnetic><span data-i18n="hero.cta"></span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+        <a href="shop.html?cat=best" class="pill pill--lg" data-magnetic><span data-i18n="best.title"></span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
       </div>
-      <div><h4 data-i18n="ft.shop"></h4>
-        <a href="shop.html?cat=new" data-i18n="nav.new"></a><a href="shop.html?cat=clothing" data-i18n="nav.clothing"></a><a href="shop.html?cat=sets" data-i18n="nav.sets"></a><a href="shop.html?cat=tops" data-i18n="ft.tb"></a><a href="shop.html?cat=accessories" data-i18n="nav.accessories"></a></div>
-      <div><h4 data-i18n="ft.about"></h4>
-        <a href="index.html#story" data-i18n="nav.story"></a><a href="#" data-i18n="ft.campaigns"></a><a href="#" data-i18n="ft.contact"></a><a href="#" data-i18n="ft.faq"></a></div>
-      <div><h4 data-i18n="ft.care"></h4>
-        <a href="#" data-i18n="ft.ship"></a><a href="#" data-i18n="ft.returns"></a><a href="#" data-sizeguide data-i18n="ft.size"></a><a href="#" data-i18n="ft.terms"></a><a href="#" data-i18n="ft.privacy"></a></div>
-      <div><h4 data-i18n="ft.follow"></h4>
-        <div class="social">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
-          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M14 3.5c.4 2.6 2 4.2 4.8 4.4"/></svg></a>
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14.5 8H16V4.8h-2.2c-2.4 0-3.6 1.5-3.6 3.8V11H8v3h2.2v6.5h3.1V14h2.3l.4-3h-2.7V9c0-.7.3-1 1.2-1z"/></svg></a>
-          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.5 9 20.3M9.9 14.2c3.7 1.3 6.3-.8 6.3-3.6 0-2.4-1.9-4.2-4.4-4.2-3 0-4.6 2-4.6 4 0 1 .4 1.8 1 2.2"/></svg></a>
-        </div></div>
+      <div class="footer__grid cine__grid">
+        <div><h4 data-i18n="ft.shop"></h4>
+          <a href="shop.html?cat=new" data-i18n="nav.new"></a><a href="shop.html?cat=clothing" data-i18n="nav.clothing"></a><a href="shop.html?cat=sets" data-i18n="nav.sets"></a><a href="shop.html?cat=tops" data-i18n="ft.tb"></a><a href="shop.html?cat=accessories" data-i18n="nav.accessories"></a></div>
+        <div><h4 data-i18n="ft.about"></h4>
+          <a href="index.html#story" data-i18n="nav.story"></a><a href="#" data-i18n="ft.campaigns"></a><a href="#" data-i18n="ft.contact"></a><a href="#" data-i18n="ft.faq"></a></div>
+        <div><h4 data-i18n="ft.care"></h4>
+          <a href="#" data-i18n="ft.ship"></a><a href="#" data-i18n="ft.returns"></a><a href="#" data-sizeguide data-i18n="ft.size"></a><a href="#" data-i18n="ft.terms"></a><a href="#" data-i18n="ft.privacy"></a></div>
+        <div><h4 data-i18n="ft.follow"></h4>
+          <div class="social">
+            <a href="#" aria-label="Instagram" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
+            <a href="#" aria-label="TikTok" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M14 3.5c.4 2.6 2 4.2 4.8 4.4"/></svg></a>
+            <a href="#" aria-label="Facebook" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><path d="M14.5 8H16V4.8h-2.2c-2.4 0-3.6 1.5-3.6 3.8V11H8v3h2.2v6.5h3.1V14h2.3l.4-3h-2.7V9c0-.7.3-1 1.2-1z"/></svg></a>
+            <a href="#" aria-label="Pinterest" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.5 9 20.3M9.9 14.2c3.7 1.3 6.3-.8 6.3-3.6 0-2.4-1.9-4.2-4.4-4.2-3 0-4.6 2-4.6 4 0 1 .4 1.8 1 2.2"/></svg></a>
+          </div></div>
+      </div>
     </div>
-    <div class="footer__bottom container"><span>© 2026 OH LALA Boutique</span><span data-i18n="ft.usd"></span></div>
-  </footer>`;
+    <div class="cine__bottom container">
+      <span>© 2026 OH LALA Boutique</span>
+      <a href="index.html" class="logo logo--footer cine__logo" aria-label="OH LALA Boutique"><span class="logo__mark" role="img" aria-label="OH LALA Boutique"></span></a>
+      <span class="cine__usd"><span data-i18n="ft.usd"></span>
+        <button type="button" class="pill pill--icon cine__top" data-magnetic data-totop aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></span>
+    </div>
+  </footer>
+  </div>`;
 
   const sg = [['XS', '0–2', '32–33', '24–25', '34–35'], ['S', '4–6', '34–35', '26–27', '36–37'], ['M', '8–10', '36–37', '28–29', '38–39'],
               ['L', '12–14', '38½–40', '30½–32', '40½–42'], ['XL', '16', '41½–43', '33½–35', '43½–45']];
@@ -347,6 +360,52 @@
     $('#nlMsg').textContent = ok ? t('nl.ok') : t('nl.bad');
     if (ok) e.target.reset();
   });
+
+  /* ---------- Cinematic footer: curtain reveal + giant word + magnetic pills ---------- */
+  const cine = $('#cine');
+  if (cine) {
+    const foot = cine.firstElementChild;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const fit = () => {
+      // The curtain needs the whole footer to fit on screen; otherwise it stays in normal flow
+      cine.classList.remove('cine--static');
+      const h = foot.offsetHeight;
+      const hdr = ($('.header') || {}).offsetHeight || 0;
+      if (h > innerHeight - hdr - 8 || still.matches) { cine.classList.add('cine--static'); cine.style.height = ''; }
+      else cine.style.height = h + 'px';
+    };
+    let tick = false;
+    const onScroll = () => {
+      if (tick) return; tick = true;
+      requestAnimationFrame(() => {
+        tick = false;
+        const r = cine.getBoundingClientRect();
+        if (still.matches) { document.body.classList.toggle('at-footer', r.top < innerHeight - 60); return; }
+        const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height || 1)));
+        foot.style.setProperty('--cp', p.toFixed(3));
+        document.body.classList.toggle('at-footer', r.top < innerHeight - 60);
+      });
+    };
+    fit(); onScroll();
+    langListeners.push(() => requestAnimationFrame(() => { fit(); onScroll(); }));
+    addEventListener('resize', () => { fit(); onScroll(); });
+    addEventListener('load', () => { fit(); onScroll(); });
+    addEventListener('scroll', onScroll, { passive: true });
+    cine.addEventListener('click', (e) => {
+      if (e.target.closest('[data-totop]')) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+    });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still.matches) {
+      $$('[data-magnetic]', cine).forEach(el => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+          el.classList.add('is-pulled');
+          el.style.transform = `translate(${x * .3}px, ${y * .3}px) scale(1.04)`;
+        });
+        el.addEventListener('pointerleave', () => { el.classList.remove('is-pulled'); el.style.transform = ''; });
+      });
+    }
+  }
 
   /* ---------- Public API ---------- */
   window.OL = {

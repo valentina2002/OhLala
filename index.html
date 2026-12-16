@@ -62,6 +62,34 @@
       </div>
     </section>
 
+    <!-- 02b PRODUCT STORY: the Pearl Trench, told on scroll -->
+    <section class="story" id="piece" aria-labelledby="storyTitle">
+      <div class="story__sticky">
+        <div class="story__rows" aria-hidden="true">
+          <p class="story__row" data-row="-1"><span>Pearl Trench · Classic Elegance · Pearl Trench · Classic Elegance · Pearl Trench · Classic Elegance ·</span></p>
+          <p class="story__row story__row--outline" data-row="1"><span>Vegas Attitude · Dress Bold · Vegas Attitude · Dress Bold · Vegas Attitude · Dress Bold ·</span></p>
+        </div>
+        <div class="story__head">
+          <p class="eyebrow" data-i18n="story.kicker"></p>
+          <h2 class="story__title" id="storyTitle" data-i18n-html="story.title"></h2>
+        </div>
+        <div class="story__frame">
+          <img class="story__img" src="img/lb/pearl-trench.jpg" alt="Pearl Trench Jacket: camel belted trench with pearl details and black cuffs" loading="lazy">
+        </div>
+        <ol class="story__notes">
+          <li class="story__note" data-step="1"><span class="story__num">01</span><strong data-i18n="story.n1"></strong><span data-i18n="story.n1s"></span></li>
+          <li class="story__note story__note--r" data-step="2"><span class="story__num">02</span><strong data-i18n="story.n2"></strong><span data-i18n="story.n2s"></span></li>
+          <li class="story__note" data-step="3"><span class="story__num">03</span><strong data-i18n="story.n3"></strong><span data-i18n="story.n3s"></span></li>
+        </ol>
+        <div class="story__end" data-step="4">
+          <p class="story__name" data-i18n="story.name"></p>
+          <p class="story__price" id="storyPrice"></p>
+          <a href="product.html?id=pearl-trench" class="btn btn--light"><span data-i18n="story.cta"></span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+        </div>
+        <div class="story__progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
     <!-- 03 SHOP BY STYLE -->
     <section class="section section--tight" id="style">
       <div class="container">
@@ -97,6 +125,12 @@
       </div>
     </section>
 
+    <!-- 04b GIANT MOVING TYPE -->
+    <div class="band" aria-hidden="true">
+      <p class="band__row" data-row="-1"><span>Dress Bold <i>✦</i> Shine Bright <i>✦</i> Dress Bold <i>✦</i> Shine Bright <i>✦</i> Dress Bold <i>✦</i> Shine Bright <i>✦</i></span></p>
+      <p class="band__row band__row--outline" data-row="1"><span>Las Vegas <i>✦</i> Night Out <i>✦</i> Statement <i>✦</i> Las Vegas <i>✦</i> Night Out <i>✦</i> Statement <i>✦</i></span></p>
+    </div>
+
     <!-- 05 BEST SELLERS -->
     <section class="section" id="best">
       <div class="container">
@@ -111,12 +145,14 @@
 
   <script src="js/data.js"></script>
   <script src="js/layout.js"></script>
+  <script src="js/story.js"></script>
   <script>
     (() => {
       const { $, cardHTML, onLang } = OL;
       const P = OL_PRODUCTS;
       onLang(() => {
         $('#newGrid').innerHTML = P.filter(p => p.isNew).slice(0, 5).map(cardHTML).join('');
+        $('#storyPrice').textContent = OL.money(OL.byId('pearl-trench').price);
         $('#bestGrid').innerHTML = P.filter(p => p.best).sort((a, b) => a.rank - b.rank).slice(0, 6).map(cardHTML).join('');
       });
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
