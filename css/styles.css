@@ -991,3 +991,21 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   .howto__step h3 { padding-right: 38px; font-size: 21px; }
   .howto__num { font-size: 22px; top: 14px; right: 14px; }
 }
+
+/* Giant word lighting (same technique as the VALIA footer): faint word + glowing outline revealed by a moving light, drifting light waves */
+.cine.is-off 
+.cine__word { --x: 50%; --y: 60%; color: inherit; background: none; -webkit-text-stroke: 0; }
+.gw { display: block; }
+.gw--fill, .gw--glow { position: absolute; inset: 0; }
+.gw--base { color: rgba(247, 242, 233, .045); }
+.gw--fill { color: rgba(236, 195, 205, .09); }
+.gw--glow { color: transparent; -webkit-text-stroke: 1.4px #f0c9d3;
+  filter: drop-shadow(0 0 4px rgba(240, 201, 211, .9)) drop-shadow(0 0 16px rgba(240, 201, 211, .55)); }
+.gw--fill, .gw--glow {
+  -webkit-mask-image: radial-gradient(circle 15vw at var(--x) var(--y), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 75%);
+          mask-image: radial-gradient(circle 15vw at var(--x) var(--y), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 75%); }
+@media (max-width: 760px) {
+  .gw--fill, .gw--glow { -webkit-mask-image: radial-gradient(circle 26vw at var(--x) var(--y), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 75%); mask-image: radial-gradient(circle 26vw at var(--x) var(--y), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 75%); }
+  .gw--glow { -webkit-text-stroke-width: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { 

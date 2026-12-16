@@ -75,7 +75,7 @@
   <div class="cine" id="cine">
   <footer class="footer cine__footer">
     <div class="cine__glow" aria-hidden="true"></div>
-    <div class="cine__word" aria-hidden="true">OH LALA</div>
+    <div class="cine__word" data-giant aria-hidden="true"><span class="gw gw--base">OH LALA</span><span class="gw gw--fill">OH LALA</span><span class="gw gw--glow">OH LALA</span></div>
     <div class="cine__marquee" aria-hidden="true"><div class="cine__track"><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i><span data-i18n="announce"></span><i>✦</i><span data-i18n="perk.1"></span><i>✦</i><span data-i18n="announce2"></span><i>✦</i><span data-i18n="perk.2"></span><i>✦</i></div></div>
     <div class="cine__main container">
       <h2 class="cine__title" data-i18n-html="ft.ready"></h2>
@@ -394,6 +394,29 @@
     cine.addEventListener('click', (e) => {
       if (e.target.closest('[data-totop]')) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
     });
+    // Light that follows the pointer over the giant word (idles in a slow sweep), paused off-screen
+    const giant = $('[data-giant]', cine);
+    if (giant) {
+      let tx = .5, ty = .55, x = .62, y = .55, hover = false, raf = 0, on = false;
+      const paint = () => { giant.style.setProperty('--x', (x * 100).toFixed(2) + '%'); giant.style.setProperty('--y', (y * 100).toFixed(2) + '%'); };
+      if (still.matches) paint();
+      else {
+        foot.addEventListener('pointermove', (e) => {
+          const r = giant.getBoundingClientRect();
+          tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; hover = true;
+        });
+        foot.addEventListener('pointerleave', () => { hover = false; });
+        const loop = (t) => {
+          if (!hover) { tx = .5 + Math.sin(t / 2600) * .42; ty = .55 + Math.sin(t / 1900) * .15; }
+          x += (tx - x) * .08; y += (ty - y) * .08; paint();
+          if (on) raf = requestAnimationFrame(loop);
+        };
+        new IntersectionObserver(([en]) => {
+          on = en.isIntersecting; cine.classList.toggle('is-off', !on);
+          cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop);
+        }).observe(cine);
+      }
+    }
     if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still.matches) {
       $$('[data-magnetic]', cine).forEach(el => {
         el.addEventListener('pointermove', (e) => {
