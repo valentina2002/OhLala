@@ -722,3 +722,16 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
     pointer-events: none;
   }
 }
+/* Mobile: product grids instead of carousels (nothing cut), woman photo fades into its panel */
+@media (max-width: 760px) {
+  .products--rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+  .products--rail .card, .products--rail .card:nth-child(n) { flex: none; grid-column: auto; min-width: 0; }
+  .products--tall.products--rail .card:nth-child(n+5) { display: none; }
+  .products--rail .card__quick { left: 8px; right: 8px; bottom: 8px; font-size: 9.5px; letter-spacing: .1em; padding: 9px 4px; white-space: nowrap; }
+  .products--rail .card__name { font-size: 11px; letter-spacing: .06em; }
+  .woman { background: #2a1812; }
+  .woman__media::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to bottom, rgba(42, 24, 18, 0), #2a1812); pointer-events: none; }
+  .woman__media { overflow: hidden; }
+  .woman__media::after { z-index: 1; }
+  .woman__content { margin-top: -70px; padding-top: 0; }
+}
