@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- remove at launch -->
+  <title>Shop · OH LALA Boutique</title>
+  <meta name="description" content="Shop jackets, tops, bottoms, matching sets and night-out pieces at OH LALA Boutique, Las Vegas.">
+  <link rel="icon" href="img/monogram.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="shop">
+    <div class="shop__head container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home"></a><span>/</span><span id="crumbCur"></span></nav>
+      <h1 class="shop__title" id="shopTitle"></h1>
+      <div class="chips" id="catChips" role="tablist"></div>
+    </div>
+
+    <div class="shop__bar container">
+      <button class="filter-toggle" id="filterOpen" aria-controls="filters" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        <span data-i18n="shop.filters"></span><span class="filter-count" id="filterCount" hidden></span>
+      </button>
+      <p class="shop__count" id="shopCount" aria-live="polite"></p>
+      <label class="sort"><span data-i18n="shop.sort"></span>
+        <select id="sortSel">
+          <option value="featured" data-i18n="sort.featured"></option>
+          <option value="new" data-i18n="sort.new"></option>
+          <option value="low" data-i18n="sort.low"></option>
+          <option value="high" data-i18n="sort.high"></option>
+        </select>
+      </label>
+    </div>
+
+    <div class="shop__body container">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters__head"><h2 data-i18n="shop.filters"></h2><button class="icon-btn" id="filterClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="filters__scroll">
+          <fieldset class="fgroup"><legend data-i18n="shop.size"></legend><div class="fsizes" id="fSizes"></div></fieldset>
+          <fieldset class="fgroup"><legend data-i18n="shop.color"></legend><div class="fcolors" id="fColors"></div></fieldset>
+          <fieldset class="fgroup"><legend data-i18n="shop.price"></legend><div class="fprice" id="fPrice"></div></fieldset>
+          <fieldset class="fgroup"><legend data-i18n="shop.avail"></legend>
+            <label class="switch"><input type="checkbox" id="fStock"><span class="switch__ui"></span><span data-i18n="shop.inStock"></span></label>
+          </fieldset>
+        </div>
+        <div class="filters__foot">
+          <button class="btn-text" id="clearAll" data-i18n="shop.clear"></button>
+          <button class="btn filters__apply" id="filterApply" data-i18n="shop.apply"></button>
+        </div>
+      </aside>
+
+      <div class="shop__results">
+        <div class="active-filters" id="activeFilters"></div>
+        <div class="products products--shop" id="shopGrid"></div>
+        <div class="shop__empty" id="shopEmpty" hidden>
+          <p id="emptyText"></p>
+          <button class="btn" id="emptyClear" data-i18n="shop.clear"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

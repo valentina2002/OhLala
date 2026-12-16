@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- remove at launch -->
+  <title>OH LALA Boutique</title>
+  <meta name="description" content="OH LALA Boutique — exclusive women's fashion from Las Vegas.">
+  <link rel="icon" href="img/monogram.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="pdp" id="pdp">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home"></a><span>/</span><a id="crumbCat"></a><span>/</span><span id="crumbName"></span></nav>
+    </div>
+
+    <div class="pdp__grid container">
+      <div class="gallery">
+        <div class="gallery__thumbs" id="thumbs" role="tablist"></div>
+        <div class="gallery__main" id="galleryMain">
+          <div class="gallery__track" id="track"></div>
+          <div class="gallery__dots" id="dots"></div>
+        </div>
+      </div>
+
+      <div class="pdp__info">
+        <p class="eyebrow" id="pdTag"></p>
+        <h1 class="pdp__name" id="pdName"></h1>
+        <p class="pdp__price" id="pdPrice"></p>
+
+        <div class="pdp__row">
+          <span class="pdp__label"><span data-i18n="pd.color"></span>: <strong id="pdColorName"></strong></span>
+          <div class="pdp__swatch" id="pdSwatch"></div>
+        </div>
+
+        <div class="sizes">
+          <div class="sizes__head"><span data-i18n="pm.size"></span><a href="#" data-sizeguide data-i18n="ft.size"></a></div>
+          <div class="sizes__opts" id="pdSizes"></div>
+          <p class="stock" id="pdStock"></p>
+        </div>
+
+        <div class="pdp__buy" id="buyRow">
+          <div class="qty qty--lg"><button id="qMinus" aria-label="−">−</button><span id="qVal">1</span><button id="qPlus" aria-label="+">+</button></div>
+          <button class="btn pdp__add" id="pdAdd" data-i18n="pm.add"></button>
+          <button class="icon-btn pdp__fav" id="pdFav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></button>
+        </div>
+
+        <div class="acc">
+          <details open><summary data-i18n="pd.details"></summary><p id="pdDesc"></p></details>
+          <details><summary data-i18n="pd.fabric"></summary><p id="pdFabric"></p></details>
+          <details><summary data-i18n="pd.order"></summary><p data-i18n="pd.orderText"></p></details>
+          <details><summary data-i18n="pd.shipping"></summary><p data-i18n="pd.shipText"></p></details>
+        </div>
+      </div>
+    </div>
+
+    <section class="section related">
+      <div class="container">
+        <h2 class="section__title reveal"><span data-i18n="pd.related"></span></h2>
+        <div class="products products--related" id="related"></div>
+      </div>
+    </section>
+
+    <!-- Mobile sticky add-to-bag -->
+    <div class="sticky-buy" id="stickyBuy" aria-hidden="true">
+      <img id="sbImg" alt="">
+      <div><p id="sbName"></p><p id="sbPrice"></p></div>
+      <button class="btn" id="sbAdd" data-i18n="pm.add" tabindex="-1"></button>
+    </div>
+  </main>
+
+  <main class="pdp-missing container" id="missing" hidden>
+    <h1 data-i18n="pd.notfound"></h1>
+    <a href="shop.html" class="btn" data-i18n="bag.shop"></a>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
