@@ -1042,3 +1042,13 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
 /* Bigger brand logo in the footer */
 .cine .cine__logo .logo__mark { height: 84px; }
 @media (max-width: 760px) { .cine .cine__logo .logo__mark { height: 76px; } .cine__logo { margin-bottom: 4px; } }
+
+/* Footer: palabra gigante cortada a media altura por la franja + logo más grande */
+.cine__word { bottom: calc(56px - 8.6vw); }
+.cine__credit { margin-top: 6.5vw; }
+.cine .cine__logo .logo__mark { height: 120px; }
+@media (max-width: 760px) {
+  .cine__word { bottom: calc(52px - 8.6vw); }
+  .cine__credit { margin-top: 8vw; }
+  .cine .cine__logo .logo__mark { height: 96px; }
+}
