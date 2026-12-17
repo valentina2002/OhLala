@@ -1052,3 +1052,16 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   .cine__credit { margin-top: 8vw; }
   .cine .cine__logo .logo__mark { height: 96px; }
 }
+
+/* Botón del banner con el mismo estilo cristal que las píldoras del footer */
+.bold-hero .btn--glass { display: inline-flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap;
+  padding: 18px 32px; border-radius: 999px; color: var(--ivory);
+  font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  background: linear-gradient(145deg, rgba(247, 242, 233, .08), rgba(247, 242, 233, .02));
+  border: 1px solid rgba(247, 242, 233, .14);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5), inset 0 1px 1px rgba(247, 242, 233, .12);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  transition: background .3s, border-color .3s; }
+.bold-hero .btn--glass:hover { background: linear-gradient(145deg, rgba(247, 242, 233, .16), rgba(247, 242, 233, .04)); border-color: rgba(247, 242, 233, .3); color: var(--ivory); }
+.bold-hero .btn--glass svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+@media (max-width: 760px) { .bold-hero .btn--glass { padding: 16px 24px; font-size: 11px; letter-spacing: .16em; } }
