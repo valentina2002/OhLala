@@ -1,12 +1,12 @@
 /* Product detail: gallery (thumbs, swipe, hover zoom), sizes with stock, quantity, add to bag, related. */
 (() => {
-  const { $, $$, t, money, byId, detailImg, cardHTML, sizeButtons, stockText, onLang, addToBag, toggleFav, favs, shake, pop } = OL;
+  const { $, $$, t, money, byId, detailImg, cardHTML, sizeButtons, stockText, onLang, addToBag, toggleFav, favs, shake, pop, onlySize } = OL;
   const id = new URLSearchParams(location.search).get('id');
   const p = byId(id);
   if (!p) { $('#pdp').hidden = true; $('#missing').hidden = false; return; }
 
   const images = [p.img, detailImg(p)];
-  let size = null, qty = 1;
+  let size = onlySize(p), qty = 1;
 
   /* ---------- Gallery ---------- */
   const track = $('#track');
@@ -47,7 +47,7 @@
     $('#pdColorName').textContent = t('color.' + p.color);
     $('#pdSwatch').innerHTML = `<span class="swatch is-active"><span style="--c:${OL_COLORS[p.color]}"></span></span>`;
     $('#pdDesc').textContent = p.desc[L];
-    $('#pdFabric').textContent = p.fabric[L];
+    $('#pdFabric').textContent = p.fabric?.[L] || ''; $('#pdFabric').closest('details').hidden = !p.fabric;
     $$('.gallery__slide img').forEach(img => img.alt = p.name[L]);
     $('#pdFav').setAttribute('aria-label', t('pd.wish'));
     $('#pdFav').classList.toggle('is-on', favs.has(p.id)); $('#pdFav').setAttribute('aria-pressed', favs.has(p.id));
@@ -64,7 +64,8 @@
     ld.textContent = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Product', name: p.name[L], description: p.desc[L], image: images.map(s => new URL(s, location.href).href),
       color: t('color.' + p.color), brand: { '@type': 'Brand', name: 'OH LALA Boutique' },
-      offers: { '@type': 'Offer', priceCurrency: 'USD', price: p.price.toFixed(2), availability: OL.inStock(p) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }
+      sku: p.ref,
+      offers: p.price == null ? undefined : { '@type': 'Offer', priceCurrency: 'USD', price: p.price.toFixed(2), availability: OL.inStock(p) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }
     });
   }
   function renderSizes() {
@@ -75,7 +76,7 @@
 
   $('#pdSizes').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
-    size = b.textContent; qty = Math.min(qty, p.stock[size]); renderSizes();
+    size = b.dataset.size; qty = Math.min(qty, p.stock[size]); renderSizes();
   });
   $('#qMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); renderSizes(); });
   $('#qPlus').addEventListener('click', () => {

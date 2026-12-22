@@ -1,7 +1,11 @@
 /* Catalog: category chips, filters (size, color, price, availability), sort, URL sync. */
 (() => {
-  const { $, $$, t, cardHTML, onLang, inStock } = OL;
+  const { $, $$, t, cardHTML, onLang, inStock, sizeLabel } = OL;
   const P = OL_PRODUCTS, SIZES = OL_SIZES, COLORS = OL_COLORS;
+  // Price filter and price sorting only appear once every piece has a price
+  const priced = P.every(p => p.price != null);
+  $('#fPrice').closest('fieldset').hidden = !priced;
+  if (!priced) document.querySelectorAll('#sortSel option[value=low], #sortSel option[value=high]').forEach(o => o.remove());
   const PRICES = [
     { key: 'u80', test: p => p.price < 80, label: () => t('shop.under', { n: 80 }) },
     { key: '80-120', test: p => p.price >= 80 && p.price <= 120, label: () => '$80 – $120' },
@@ -15,6 +19,8 @@
     colors: new Set((qs.get('color') || '').split(',').filter(Boolean)),
     price: qs.get('price') || '', stock: qs.get('stock') === '1', sort: qs.get('sort') || 'featured'
   };
+
+  if (!priced) { state.price = ''; if (['low', 'high'].includes(state.sort)) state.sort = 'featured'; }
 
   function syncURL() {
     const u = new URLSearchParams();
@@ -56,7 +62,7 @@
     document.title = `${title()} · OH LALA Boutique`;
     $('#catChips').innerHTML = ['all', ...OL_CATEGORIES].map(c =>
       `<button role="tab" aria-selected="${c === state.cat && !state.fav && !state.q}" data-cat="${c}" class="chip ${c === state.cat && !state.fav && !state.q ? 'is-active' : ''}">${t('cat.' + c)}</button>`).join('');
-    $('#fSizes').innerHTML = SIZES.map(s => `<button type="button" aria-pressed="${state.sizes.has(s)}" class="${state.sizes.has(s) ? 'is-active' : ''}" data-size="${s}">${s}</button>`).join('');
+    $('#fSizes').innerHTML = SIZES.map(s => `<button type="button" aria-pressed="${state.sizes.has(s)}" class="${state.sizes.has(s) ? 'is-active' : ''}" data-size="${s}">${sizeLabel(s)}</button>`).join('');
     $('#fColors').innerHTML = Object.entries(COLORS).map(([k, hex]) =>
       `<button type="button" aria-pressed="${state.colors.has(k)}" class="swatch ${state.colors.has(k) ? 'is-active' : ''}" data-color="${k}"><span style="--c:${hex}"></span>${t('color.' + k)}</button>`).join('');
     $('#fPrice').innerHTML = [{ key: '', label: () => t('shop.any') }, ...PRICES].map(x =>
@@ -66,7 +72,7 @@
     $$('#sortSel option').forEach(o => o.textContent = t(o.dataset.i18n));
 
     const active = [
-      ...[...state.sizes].map(s => ({ k: 'size', v: s, l: s })),
+      ...[...state.sizes].map(s => ({ k: 'size', v: s, l: sizeLabel(s) })),
       ...[...state.colors].map(c => ({ k: 'color', v: c, l: t('color.' + c) })),
       ...(state.price ? [{ k: 'price', v: state.price, l: PRICES.find(x => x.key === state.price).label() }] : []),
       ...(state.stock ? [{ k: 'stock', v: 1, l: t('shop.inStock') }] : [])

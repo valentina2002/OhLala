@@ -1,6 +1,6 @@
 /* Order via WhatsApp: review bag, collect name/location, build the message and open wa.me. */
 (() => {
-  const { $, t, money, byId, onLang, onBag, subtotal, shake } = OL;
+  const { $, t, money, total, lineTotal, sizeText, byId, onLang, onBag, subtotal, shake } = OL;
   const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia', 'Florida', 'Georgia',
     'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota',
     'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
@@ -16,21 +16,21 @@
     $('#coLines').innerHTML = bag.map(l => {
       const p = byId(l.id);
       return `<li><span class="co__thumb"><img src="${p.img}" alt=""><b>${l.qty}</b></span>
-        <span><strong>${p.name[OL.lang]}</strong><small>${t('bag.size')}: ${l.size} · ${t('color.' + p.color)}</small></span>
-        <span>${money(p.price * l.qty)}</span></li>`;
+        <span><strong>${p.name[OL.lang]}</strong><small>${sizeText(l.size)} · ${t('color.' + p.color)}</small></span>
+        <span>${money(lineTotal(p, l.qty))}</span></li>`;
     }).join('');
-    $('#coSub').textContent = money(subtotal());
-    $('#coTotal').textContent = money(subtotal());
+    $('#coSub').textContent = total(subtotal());
+    $('#coTotal').textContent = total(subtotal());
   }
 
   function message(f) {
     const lines = OL.bag.map((l, i) => {
       const p = byId(l.id);
-      return `${i + 1}. ${p.name[OL.lang]} — ${t('wa.size')} ${l.size} · ${t('color.' + p.color)} · ${t('wa.qty')} ${l.qty} · ${money(p.price * l.qty)}`;
+      return `${i + 1}. ${p.name[OL.lang]} (${t('wa.ref')} ${p.ref}) — ${sizeText(l.size)} · ${t('color.' + p.color)} · ${t('wa.qty')} ${l.qty} · ${money(lineTotal(p, l.qty))}`;
     });
     return [
       t('wa.hello'), '', ...lines, '',
-      `${t('wa.subtotal')}: ${money(subtotal())}`, '',
+      `${t('wa.subtotal')}: ${total(subtotal())}`, '',
       `${t('wa.name')}: ${f.name}`,
       `${t('wa.location')}: ${f.city}, ${f.state}`,
       f.email ? `${t('wa.email')}: ${f.email}` : '',

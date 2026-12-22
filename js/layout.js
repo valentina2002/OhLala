@@ -17,7 +17,11 @@
     if (vars) for (const v in vars) s = s.replace(`{${v}}`, vars[v]);
     return s;
   };
-  const money = (n) => `USD $${n.toFixed(2)}`;
+  const money = (n) => n == null ? t('price.ask') : `USD $${n.toFixed(2)}`;
+  const total = (n) => n == null ? t('price.tbc') : money(n);
+  const lineTotal = (p, qty) => p.price == null ? null : p.price * qty;
+  const sizeLabel = (s) => s === 'O/S' ? t('size.os') : s;
+  const sizeText = (s) => s === 'O/S' ? t('size.os') : `${t('bag.size')}: ${s}`;
   const icon = {
     arrow: '<svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg>',
     heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
@@ -183,7 +187,7 @@
   });
 
   /* ---------- Favourites ---------- */
-  const favs = new Set(store.get('ohlala.favs', []));
+  const favs = new Set(store.get('ohlala.favs', []).filter(byId));
   function toggleFav(id) {
     favs.has(id) ? favs.delete(id) : (favs.add(id), toast(t('toast.fav')));
     store.set('ohlala.favs', [...favs]); updateFavDot();
@@ -248,13 +252,16 @@
     $('#pmStock').textContent = size ? stockText(p, size) : '';
   }
   function sizeButtons(p, sel) {
-    return SIZES.map(s => `<button type="button" aria-pressed="${s === sel}" ${p.stock[s] ? '' : 'disabled'} class="${s === sel ? 'is-active' : ''}">${s}</button>`).join('');
+    const list = 'O/S' in p.stock ? ['O/S'] : SIZES.filter(s => s !== 'O/S');
+    return list.map(s => `<button type="button" data-size="${s}" aria-pressed="${s === sel}" ${p.stock[s] ? '' : 'disabled'} class="${s === sel ? 'is-active' : ''}${s === 'O/S' ? ' is-os' : ''}">${sizeLabel(s)}</button>`).join('');
   }
+  // Pieces that come in a single size start with it selected
+  const onlySize = (p) => 'O/S' in p.stock && p.stock['O/S'] ? 'O/S' : null;
   const stockText = (p, s) => p.stock[s] <= 2 ? t('pm.left', { n: p.stock[s] }) : t('pm.in');
-  function openModal(p) { current = p; size = null; fillModal(p); show($('#productModal')); }
+  function openModal(p) { current = p; size = onlySize(p); fillModal(p); show($('#productModal')); }
   document.addEventListener('click', e => {
     const b = e.target.closest('#pmSizes button'); if (!b || b.disabled) return;
-    size = b.textContent; fillModal(current);
+    size = b.dataset.size; fillModal(current);
   });
   document.addEventListener('click', e => {
     if (!e.target.closest('#pmAdd')) return;
@@ -264,7 +271,7 @@
   });
 
   /* ---------- Bag ---------- */
-  let bag = store.get('ohlala.bag', []).filter(l => byId(l.id));
+  let bag = store.get('ohlala.bag', []).filter(l => byId(l.id)?.stock[l.size] >= l.qty);
   const bagQty = (id, s) => bag.filter(l => l.id === id && l.size === s).reduce((n, l) => n + l.qty, 0);
   function addToBag(id, s, qty = 1, fromImg) {
     const p = byId(id);
@@ -277,7 +284,8 @@
     return true;
   }
   function saveBag() { store.set('ohlala.bag', bag); renderBag(); }
-  const subtotal = () => bag.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
+  // null while any piece in the bag has no confirmed price
+  const subtotal = () => bag.some(l => byId(l.id).price == null) ? null : bag.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
   function renderBag() {
     const count = bag.reduce((n, l) => n + l.qty, 0);
     const c = $('#bagCount'); if (c) c.textContent = count;
@@ -287,12 +295,12 @@
       const p = byId(l.id);
       return `<li class="line">
         <a href="product.html?id=${p.id}"><img src="${p.img}" alt=""></a>
-        <div><p class="line__name">${p.name[lang]}</p><p class="line__meta">${t('bag.size')}: ${l.size} · ${t('color.' + p.color)}</p>
+        <div><p class="line__name">${p.name[lang]}</p><p class="line__meta">${sizeText(l.size)} · ${t('color.' + p.color)}</p>
           <div class="qty"><button data-q="-1" data-i="${i}" aria-label="−">−</button><span>${l.qty}</span><button data-q="1" data-i="${i}" aria-label="+">+</button></div>
           <button class="line__remove" data-rm="${i}">${t('bag.remove')}</button></div>
-        <span class="line__price">${money(p.price * l.qty)}</span></li>`;
+        <span class="line__price">${money(lineTotal(p, l.qty))}</span></li>`;
     }).join('');
-    $('#bagTotal').textContent = money(subtotal());
+    $('#bagTotal').textContent = total(subtotal());
     bagListeners.forEach(fn => fn());
   }
   const bagListeners = [];
@@ -437,7 +445,7 @@
 
   /* ---------- Public API ---------- */
   window.OL = {
-    $, $$, t, money, icon, store, byId, detailImg, inStock, cardHTML, sizeButtons, stockText,
+    $, $$, t, money, total, lineTotal, sizeLabel, sizeText, onlySize, icon, store, byId, detailImg, inStock, cardHTML, sizeButtons, stockText,
     get lang() { return lang; }, get bag() { return bag; }, set bag(v) { bag = v; saveBag(); },
     favs, toggleFav, addToBag, subtotal, toast, shake, pop, show, hideAll, openModal, observeReveals,
     onLang: (fn) => langListeners.push(fn), onBag: (fn) => bagListeners.push(fn)

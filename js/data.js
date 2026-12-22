@@ -1,5 +1,5 @@
 /* OH LALA Boutique — store configuration, catalog and translations.
-   Products and prices are VISUAL EXAMPLES from the approved prototype — replace with the real inventory. */
+   Products, sizes and units come from the boutique's inventory list. Retail prices are pending confirmation. */
 window.OL_CONFIG = {
   // WhatsApp number in international format, digits only (e.g. "17025551234" for +1 702 555 1234).
   // While empty, the order page shows the message ready to copy instead of opening WhatsApp.
@@ -7,57 +7,71 @@ window.OL_CONFIG = {
   currency: 'USD'
 };
 
-window.OL_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+window.OL_SIZES = ['S', 'M', 'L', 'O/S']; // O/S = one size
 
 window.OL_COLORS = {
-  black: '#171412', beige: '#CDB592', silver: '#BEBFC1', denim: '#8C9DB3', white: '#F4F0E8'
+  black: '#171412', beige: '#CDB592', denim: '#34506F', ivory: '#F1E9DA', red: '#B3121D', burgundy: '#6B1A2A', pink: '#DDA9B4'
 };
 
 /* Category chips in the shop. "everyday", "statement" are style edits reachable from Shop by Style. */
 window.OL_CATEGORIES = ['new', 'clothing', 'tops', 'bottoms', 'sets', 'jackets', 'nightout', 'accessories', 'best'];
 
-const I = (id) => `img/lb/${id}.jpg`;
+const C = (id) => `img/cat/${id}.jpg`;
+/* Real inventory (photos, sizes and units from the boutique's list).
+   price: retail price in USD. While it is null the site shows "Price on request" instead of an amount. */
 window.OL_PRODUCTS = [
-  { id: 'pearl-trench', img: I('pearl-trench'), price: 89, isNew: true, best: true, rank: 1, cats: ['jackets', 'everyday'], color: 'beige',
-    stock: { XS: 2, S: 4, M: 5, L: 3, XL: 1 },
-    name: { en: 'Pearl Trench Jacket', es: 'Trench con perlas' },
-    desc: { en: 'A belted camel trench finished with pearl details and contrast black cuffs. Polished by day, unforgettable by night.', es: 'Trench camel con cinturón, detalles de perlas y puños negros en contraste. Pulido de día, inolvidable de noche.' },
-    fabric: { en: 'Structured woven fabric with pearl embellishment. Dry clean only.', es: 'Tejido estructurado con aplicaciones de perlas. Solo limpieza en seco.' } },
-  { id: 'metallic-top', img: I('metallic-top'), price: 59, isNew: true, best: true, rank: 2, cats: ['tops', 'nightout', 'statement'], color: 'silver',
-    stock: { XS: 3, S: 5, M: 4, L: 2, XL: 0 },
-    name: { en: 'Metallic Draped Top', es: 'Top metalizado drapeado' },
-    desc: { en: 'Liquid silver halter with a cowl neckline and chain detail. Your Vegas night starts here.', es: 'Top halter plateado efecto líquido con escote drapeado y detalle de cadena. Tu noche en Las Vegas empieza aquí.' },
-    fabric: { en: 'Metallic finish. Hand wash cold, do not iron.', es: 'Acabado metalizado. Lavar a mano en frío, no planchar.' } },
-  { id: 'sequin-shorts', img: I('sequin-shorts'), price: 69, isNew: true, best: false, rank: 3, cats: ['bottoms', 'nightout'], color: 'black',
-    stock: { XS: 2, S: 3, M: 4, L: 3, XL: 1 },
-    name: { en: 'Sequin Shorts', es: 'Short de lentejuelas' },
-    desc: { en: 'High-waisted black sequin shorts. Pair with sheer tights and a fitted turtleneck.', es: 'Short negro de lentejuelas de tiro alto. Combínalo con medias transparentes y un cuello alto ajustado.' },
-    fabric: { en: 'Sequin embellishment on lined base. Hand wash cold.', es: 'Lentejuelas sobre base forrada. Lavar a mano en frío.' } },
-  { id: 'rhinestone-denim', img: I('rhinestone-denim'), price: 99, isNew: true, best: true, rank: 4, cats: ['bottoms', 'statement'], color: 'denim',
-    stock: { XS: 1, S: 4, M: 4, L: 3, XL: 2 },
-    name: { en: 'Rhinestone Denim', es: 'Jean con strass' },
-    desc: { en: 'Wide-leg denim scattered with rhinestones. Casual made glamorous.', es: 'Jean de pierna ancha con strass. Lo casual, convertido en glamour.' },
-    fabric: { en: 'Cotton denim with rhinestone embellishment. Wash inside out, cold.', es: 'Denim de algodón con strass. Lavar del revés en frío.' } },
-  { id: 'leather-mini-skirt', img: I('leather-mini-skirt'), price: 99, isNew: true, best: false, rank: 5, cats: ['bottoms', 'nightout'], color: 'black',
-    stock: { XS: 2, S: 3, M: 3, L: 2, XL: 0 },
-    name: { en: 'Leather Mini Skirt', es: 'Minifalda de cuero' },
-    desc: { en: 'Black leather-look mini with cargo pockets and a belted waist.', es: 'Minifalda negra efecto cuero con bolsillos cargo y cinturón.' },
-    fabric: { en: 'Faux leather. Wipe clean.', es: 'Cuero sintético. Limpiar con paño húmedo.' } },
-  { id: 'corset-top', img: I('corset-top'), price: 49, isNew: false, best: true, rank: 6, cats: ['tops', 'everyday'], color: 'white',
-    stock: { XS: 3, S: 5, M: 5, L: 3, XL: 2 },
-    name: { en: 'Corset Top', es: 'Top corsé' },
-    desc: { en: 'Strapless white corset top with structured seams. Dress it up or down.', es: 'Top corsé blanco strapless con costuras estructuradas. Para el día o la noche.' },
-    fabric: { en: 'Structured cotton blend with boning. Hand wash cold.', es: 'Mezcla de algodón estructurada con varillas. Lavar a mano en frío.' } },
-  { id: 'sequin-mini-skirt', img: I('sequin-mini-skirt'), price: 69, isNew: false, best: true, rank: 7, cats: ['bottoms', 'nightout', 'statement'], color: 'silver',
-    stock: { XS: 2, S: 4, M: 3, L: 0, XL: 1 },
-    name: { en: 'Sequin Mini Skirt', es: 'Minifalda de lentejuelas' },
-    desc: { en: 'Silver paillette mini that catches every light. Wear it with a leather jacket.', es: 'Minifalda de paillettes plateadas que atrapa cada luz. Llévala con chaqueta de cuero.' },
-    fabric: { en: 'Paillette embellishment on lined base. Dry clean only.', es: 'Paillettes sobre base forrada. Solo limpieza en seco.' } },
-  { id: 'fitted-turtleneck', img: I('fitted-turtleneck'), price: 49, isNew: false, best: true, rank: 8, cats: ['tops', 'everyday'], color: 'black',
-    stock: { XS: 4, S: 6, M: 6, L: 4, XL: 3 },
-    name: { en: 'Fitted Turtleneck', es: 'Cuello alto ajustado' },
-    desc: { en: 'Second-skin black turtleneck — the base of every OH LALA look.', es: 'Cuello alto negro como una segunda piel: la base de todo look OH LALA.' },
-    fabric: { en: 'Soft stretch knit. Machine wash cold, gentle cycle.', es: 'Punto elástico suave. Lavar a máquina en frío, ciclo delicado.' } }
+  { id: 'knit-cardigan-ivory', ref: 'MM26357', img: C('knit-cardigan-ivory'), price: null, isNew: true, best: true, rank: 1, cats: ['tops', 'everyday'], color: 'ivory',
+    stock: { 'O/S': 2 },
+    name: { en: 'Ivory Pearl Cardigan', es: 'Cárdigan Perla Marfil' },
+    desc: { en: 'Ivory cable-knit cardigan with scattered pearls, pearl buttons and a contrast denim collar.', es: 'Saquito de punto trenzado color marfil con perlas, botones perlados y cuello de denim en contraste.' } },
+  { id: 'pearl-jeans', ref: 'MMS1540', img: C('pearl-jeans'), price: null, isNew: true, best: true, rank: 2, cats: ['bottoms', 'everyday', 'statement'], color: 'denim',
+    stock: { S: 1, M: 1 },
+    name: { en: 'Pearl Rain Jeans', es: 'Jean Lluvia de Perlas' },
+    desc: { en: 'High-waisted wide-leg jeans covered in pearls from waist to hem. Casual made glamorous.', es: 'Jean de tiro alto y pierna ancha cubierto de perlas de la cintura al bajo. Lo casual, convertido en glamour.' } },
+  { id: 'draped-set', ref: 'MMA3090', img: C('draped-set'), price: null, isNew: true, best: true, rank: 3, cats: ['sets', 'everyday', 'statement'], color: 'pink',
+    stock: { M: 1 },
+    name: { en: 'Rosé Draped Set', es: 'Conjunto Rosé Drapeado' },
+    desc: { en: 'Pink two-piece set: a sleeveless draped top with a sculptural buckle and matching wide-leg pants.', es: 'Conjunto rosa de dos piezas: top sin mangas drapeado con hebilla escultural y pantalón ancho a juego.' } },
+  { id: 'crystal-crop-top', ref: 'MM25189', img: C('crystal-crop-top'), price: null, isNew: true, best: true, rank: 4, cats: ['tops', 'nightout', 'statement'], color: 'black',
+    stock: { S: 1, M: 1, L: 1 },
+    name: { en: 'Crystal Kiss Bustier Top', es: 'Top Bustier Beso de Cristal' },
+    desc: { en: 'Strapless black crop top with a notched neckline outlined in crystals. Your Vegas night starts here.', es: 'Crop top negro strapless con escote en V delineado con cristales. Tu noche en Las Vegas empieza aquí.' } },
+  { id: 'halter-set', ref: 'MMA3095', img: C('halter-set'), price: null, isNew: true, best: true, rank: 5, cats: ['sets', 'nightout'], color: 'black',
+    stock: { M: 1 },
+    name: { en: 'Noir Halter Set', es: 'Conjunto Halter Noir' },
+    desc: { en: 'Black textured set: an asymmetric halter top and flowing wide-leg pants.', es: 'Conjunto negro texturizado: top halter asimétrico y pantalón ancho de caída fluida.' } },
+  { id: 'pearl-trench', ref: 'MM26089', img: C('pearl-trench'), price: null, isNew: true, best: true, rank: 6, cats: ['jackets', 'everyday', 'statement'], color: 'beige',
+    stock: { S: 2, M: 2, L: 2 },
+    name: { en: 'The Pearl Trench', es: 'Trench de Perlas' },
+    desc: { en: 'A belted beige jacket finished with pearl details and contrast black cuffs. Polished by day, unforgettable by night.', es: 'Chaqueta beige con cinturón, detalles de perlas y puños negros en contraste. Pulida de día, inolvidable de noche.' } },
+  { id: 'wrap-bodysuit', ref: 'MMA3491', img: C('wrap-bodysuit'), price: null, isNew: true, best: false, rank: 7, cats: ['tops', 'nightout'], color: 'black',
+    stock: { S: 1 },
+    name: { en: 'Midnight Wrap Bodysuit', es: 'Body Cruzado Medianoche' },
+    desc: { en: 'Black long-sleeve bodysuit with a crossover V-neckline and a draped waist.', es: 'Body negro de manga larga con escote cruzado en V y cintura drapeada.' } },
+  { id: 'knit-cardigan-red', ref: 'MM26357', img: C('knit-cardigan-red'), price: null, isNew: true, best: false, rank: 8, cats: ['tops', 'everyday'], color: 'red',
+    stock: { 'O/S': 1 },
+    name: { en: 'Rouge Pearl Cardigan', es: 'Cárdigan Perla Rouge' },
+    desc: { en: 'Red cable-knit cardigan with scattered pearls, pearl buttons and a contrast denim collar.', es: 'Saquito de punto trenzado rojo con perlas, botones perlados y cuello de denim en contraste.' } },
+  { id: 'textured-crop-top', ref: 'MM2437', img: C('textured-crop-top'), price: null, isNew: true, best: false, rank: 9, cats: ['tops', 'everyday'], color: 'ivory',
+    stock: { S: 1 },
+    name: { en: 'Ivory Fringe Crop Shirt', es: 'Camisa Crop Marfil con Flecos' },
+    desc: { en: 'Ivory short-sleeve cropped shirt with a fringed texture and a drawstring hem.', es: 'Camisa corta color marfil de manga corta, con textura de flecos y bajo ajustable con cordón.' } },
+  { id: 'military-jacket', ref: 'MM26368', img: C('military-jacket'), price: null, isNew: true, best: false, rank: 10, cats: ['jackets', 'everyday', 'statement'], color: 'burgundy',
+    stock: { 'O/S': 1 },
+    name: { en: 'Burgundy Officer Jacket', es: 'Chaqueta Militar Borgoña' },
+    desc: { en: 'Burgundy leather-look jacket with a stand collar, front zip and rows of silver-tone studs.', es: 'Chaqueta borgoña efecto cuero con cuello alto, cierre frontal y filas de apliques plateados.' } },
+  { id: 'crystal-bodysuit', ref: 'MM3486', img: C('crystal-bodysuit'), price: null, isNew: true, best: false, rank: 11, cats: ['tops', 'nightout', 'statement'], color: 'black',
+    stock: { S: 1 },
+    name: { en: 'Stardust Crystal Bodysuit', es: 'Body Polvo de Estrellas' },
+    desc: { en: 'Black sleeveless bodysuit with crystals that fade from the neckline to the waist.', es: 'Body negro sin mangas con cristales en degradado desde el escote hasta la cintura.' } },
+  { id: 'denim-jacket', ref: 'MMS1528', img: C('denim-jacket'), price: null, isNew: true, best: false, rank: 12, cats: ['jackets', 'everyday'], color: 'denim',
+    stock: { S: 1, L: 1 },
+    name: { en: 'Denim Officer Jacket', es: 'Chaqueta Militar Denim' },
+    desc: { en: 'Fitted denim jacket with a stand collar and rows of gold-tone buttons.', es: 'Chaqueta de mezclilla entallada con cuello alto y filas de botones dorados.' } },
+  { id: 'crystal-bermuda', ref: 'MMS1606', img: C('crystal-bermuda'), price: null, isNew: true, best: false, rank: 13, cats: ['bottoms', 'everyday'], color: 'denim',
+    stock: { S: 1 },
+    name: { en: 'Crystal Fade Bermuda', es: 'Bermuda Destellos de Cristal' },
+    desc: { en: 'Blue denim bermuda shorts with crystals that gather toward the hem.', es: 'Bermuda de denim azul con cristales que se concentran hacia el bajo.' } }
 ];
 
 window.OL_T = {
@@ -68,7 +82,8 @@ window.OL_T = {
     'cat.all': 'All', 'cat.new': 'New Arrivals', 'cat.clothing': 'Clothing', 'cat.tops': 'Tops', 'cat.bottoms': 'Bottoms', 'cat.sets': 'Matching Sets',
     'cat.jackets': 'Jackets', 'cat.nightout': 'Night Out', 'cat.accessories': 'Accessories', 'cat.best': 'Best Sellers',
     'cat.everyday': 'Everyday Chic', 'cat.statement': 'Statement Pieces',
-    'color.black': 'Black', 'color.beige': 'Camel', 'color.silver': 'Silver', 'color.denim': 'Denim', 'color.white': 'White',
+    'color.black': 'Black', 'color.beige': 'Beige', 'color.denim': 'Blue denim', 'color.ivory': 'Ivory', 'color.red': 'Red', 'color.burgundy': 'Burgundy', 'color.pink': 'Pink',
+    'size.os': 'One size', 'price.ask': 'Price on request', 'price.tbc': 'To be confirmed', 'wa.ref': 'Ref.',
     'hero.eyebrow': 'New Collection', 'hero.title': 'Dress Bold.<br><em>Shine Bright.</em>',
     'hero.sub': 'Discover your next statement piece.', 'hero.cta': 'Shop New Arrivals',
     'perk.1': 'Las Vegas Boutique', 'perk.1s': 'Exclusive, curated pieces', 'perk.2': 'Order via WhatsApp', 'perk.2s': 'Personal attention',
@@ -86,7 +101,7 @@ window.OL_T = {
     'story.n1': 'Pearl details', 'story.n1s': 'Scattered across the chest and sleeves.',
     'story.n2': 'Belted waist', 'story.n2s': 'A statement buckle that defines your shape.',
     'story.n3': 'Black contrast cuffs', 'story.n3s': 'The touch that takes it from day to night.',
-    'story.name': 'Pearl Trench Jacket', 'story.cta': 'Shop the piece',
+    'story.name': 'The Pearl Trench', 'story.cta': 'Shop the piece',
     'woman.text': 'Fashion for the woman who owns her style.', 'woman.cta': 'Shop the look',
     'best.title': 'Best Sellers', 'ig.title': '#OhLalaWoman', 'ig.sub': 'Tag us to be featured. Follow @ohlalaboutiquelv',
     'nl.title': 'Stay in Style', 'nl.text': 'Subscribe to our newsletter and be the first to discover new arrivals, style ideas and more.',
@@ -100,7 +115,7 @@ window.OL_T = {
     'pm.pick': 'Select a size', 'pm.in': 'In stock', 'pm.left': 'Only {n} left in this size',
     'bag.title': 'Your Bag', 'bag.empty': 'Your bag is empty.', 'bag.subtotal': 'Subtotal', 'bag.note': 'Orders are confirmed by our team via WhatsApp.',
     'bag.checkout': 'Order via WhatsApp', 'bag.remove': 'Remove', 'bag.size': 'Size', 'bag.shop': 'Start shopping', 'bag.max': 'No more units available in this size',
-    'toast.added': 'Added to your bag', 'toast.fav': 'Saved to your wishlist', 'search.ph': 'Search jackets, sequins, denim…',
+    'toast.added': 'Added to your bag', 'toast.fav': 'Saved to your wishlist', 'search.ph': 'Search jackets, pearls, denim…',
 
     'shop.title': 'The Collection', 'shop.filters': 'Filters', 'shop.category': 'Category', 'shop.size': 'Size', 'shop.color': 'Color',
     'shop.price': 'Price', 'shop.avail': 'Availability', 'shop.inStock': 'In stock only', 'shop.sort': 'Sort by',
@@ -136,7 +151,8 @@ window.OL_T = {
     'cat.all': 'Todo', 'cat.new': 'Novedades', 'cat.clothing': 'Ropa', 'cat.tops': 'Tops', 'cat.bottoms': 'Pantalones y faldas', 'cat.sets': 'Conjuntos',
     'cat.jackets': 'Chaquetas', 'cat.nightout': 'Noche', 'cat.accessories': 'Accesorios', 'cat.best': 'Más vendidos',
     'cat.everyday': 'Chic diario', 'cat.statement': 'Prendas protagonistas',
-    'color.black': 'Negro', 'color.beige': 'Camel', 'color.silver': 'Plateado', 'color.denim': 'Denim', 'color.white': 'Blanco',
+    'color.black': 'Negro', 'color.beige': 'Beige', 'color.denim': 'Denim azul', 'color.ivory': 'Marfil', 'color.red': 'Rojo', 'color.burgundy': 'Borgoña', 'color.pink': 'Rosa',
+    'size.os': 'Talla única', 'price.ask': 'Consultar precio', 'price.tbc': 'Por confirmar', 'wa.ref': 'Ref.',
     'hero.eyebrow': 'Nueva colección', 'hero.title': 'Vístete con audacia.<br><em>Brilla.</em>',
     'hero.sub': 'Descubre tu próxima prenda protagonista.', 'hero.cta': 'Ver novedades',
     'perk.1': 'Boutique en Las Vegas', 'perk.1s': 'Piezas exclusivas y seleccionadas', 'perk.2': 'Pide por WhatsApp', 'perk.2s': 'Atención personalizada',
@@ -154,7 +170,7 @@ window.OL_T = {
     'story.n1': 'Detalles de perlas', 'story.n1s': 'Repartidas por el pecho y las mangas.',
     'story.n2': 'Cintura con cinturón', 'story.n2s': 'Una hebilla protagonista que define tu silueta.',
     'story.n3': 'Puños negros en contraste', 'story.n3s': 'El detalle que lo lleva del día a la noche.',
-    'story.name': 'Trench con perlas', 'story.cta': 'Ver la prenda',
+    'story.name': 'Trench de Perlas', 'story.cta': 'Ver la prenda',
     'woman.text': 'Moda para la mujer que es dueña de su estilo.', 'woman.cta': 'Comprar el look',
     'best.title': 'Más vendidos', 'ig.title': '#OhLalaWoman', 'ig.sub': 'Etiquétanos para aparecer aquí. Síguenos en @ohlalaboutiquelv',
     'nl.title': 'Con estilo', 'nl.text': 'Suscríbete a nuestro newsletter y sé la primera en descubrir novedades, ideas de estilo y más.',
@@ -168,7 +184,7 @@ window.OL_T = {
     'pm.pick': 'Elige una talla', 'pm.in': 'Disponible', 'pm.left': 'Solo quedan {n} en esta talla',
     'bag.title': 'Tu bolsa', 'bag.empty': 'Tu bolsa está vacía.', 'bag.subtotal': 'Subtotal', 'bag.note': 'Nuestro equipo confirma los pedidos por WhatsApp.',
     'bag.checkout': 'Pedir por WhatsApp', 'bag.remove': 'Eliminar', 'bag.size': 'Talla', 'bag.shop': 'Empezar a comprar', 'bag.max': 'No hay más unidades en esta talla',
-    'toast.added': 'Añadido a tu bolsa', 'toast.fav': 'Guardado en tu lista de deseos', 'search.ph': 'Busca chaquetas, lentejuelas, denim…',
+    'toast.added': 'Añadido a tu bolsa', 'toast.fav': 'Guardado en tu lista de deseos', 'search.ph': 'Busca chaquetas, perlas, denim…',
 
     'shop.title': 'La colección', 'shop.filters': 'Filtros', 'shop.category': 'Categoría', 'shop.size': 'Talla', 'shop.color': 'Color',
     'shop.price': 'Precio', 'shop.avail': 'Disponibilidad', 'shop.inStock': 'Solo disponibles', 'shop.sort': 'Ordenar por',

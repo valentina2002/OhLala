@@ -1065,3 +1065,14 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
 .bold-hero .btn--glass:hover { background: linear-gradient(145deg, rgba(247, 242, 233, .16), rgba(247, 242, 233, .04)); border-color: rgba(247, 242, 233, .3); color: var(--ivory); }
 .bold-hero .btn--glass svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 @media (max-width: 760px) { .bold-hero .btn--glass { padding: 16px 24px; font-size: 11px; letter-spacing: .16em; } }
+
+/* Catálogo real: fotos verticales casi completas, sin cortar la prenda */
+.products .card .card__media, .products--rail .card .card__media, .products--tall.products--rail .card:first-child .card__media { aspect-ratio: 3 / 5; }
+.gallery__slide { position: relative; aspect-ratio: 5 / 7; }
+.gallery__slide img { position: relative; object-fit: contain; object-position: center; }
+.sizes__opts .is-os, .fsizes button[data-size="O/S"] { width: auto; min-width: 0; padding-inline: 16px; white-space: nowrap; }
+.editorial__main img { object-position: top; }
+.editorial__detail img { object-position: 50% 48%; }
+fieldset[hidden], details[hidden] { display: none; }
+.fsizes { grid-template-columns: repeat(3, 1fr); }
+.fsizes button[data-size="O/S"] { grid-column: 1 / -1; }
