@@ -3,6 +3,10 @@
   const { $, $$, t, money, byId, detailImg, cardHTML, sizeButtons, stockText, onLang, addToBag, toggleFav, favs, shake, pop, onlySize } = OL;
   const id = new URLSearchParams(location.search).get('id');
   const p = byId(id);
+  // SEO: each piece has its own canonical URL; unknown ids stay out of search results
+  document.head.insertAdjacentHTML('beforeend', p
+    ? `<link rel="canonical" href="https://ohlalaboutiquelv.com/product.html?id=${p.id}">`
+    : '<meta name="robots" content="noindex">');
   if (!p) { $('#pdp').hidden = true; $('#missing').hidden = false; return; }
 
   const images = [p.img, detailImg(p)];
