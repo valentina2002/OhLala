@@ -99,7 +99,6 @@
             <a href="https://www.instagram.com/ohlalaboutiquelv/" target="_blank" rel="noopener" aria-label="Instagram @ohlalaboutiquelv" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
             <a href="#" aria-label="TikTok" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M14 3.5c.4 2.6 2 4.2 4.8 4.4"/></svg></a>
             <a href="#" aria-label="Facebook" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><path d="M14.5 8H16V4.8h-2.2c-2.4 0-3.6 1.5-3.6 3.8V11H8v3h2.2v6.5h3.1V14h2.3l.4-3h-2.7V9c0-.7.3-1 1.2-1z"/></svg></a>
-            <a href="#" aria-label="Pinterest" class="pill pill--icon" data-magnetic><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.5 9 20.3M9.9 14.2c3.7 1.3 6.3-.8 6.3-3.6 0-2.4-1.9-4.2-4.4-4.2-3 0-4.6 2-4.6 4 0 1 .4 1.8 1 2.2"/></svg></a>
           </div></div>
       </div>
     </div>
