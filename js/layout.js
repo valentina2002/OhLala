@@ -330,6 +330,9 @@
     if (e.target.closest('.bag-btn')) { $('#toast').classList.remove('is-show'); show($('#drawer')); }
   });
 
+  // Entering through another page counts as the visit too: no opening screen later on the home page
+  try { sessionStorage.setItem('ohlala.intro', '1'); } catch (e) {}
+
   /* ---------- Motion helpers ---------- */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function flyToBag(img) {

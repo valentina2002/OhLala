@@ -1106,3 +1106,11 @@ fieldset[hidden], details[hidden] { display: none; }
   .story__end { padding: 12px 16px; }
   .story__end .btn { padding: 12px 14px; font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; }
 }
+
+/* Opening screen (js/intro.js) */
+html.is-intro { overflow: hidden; }
+html.is-intro .bold-hero, html.is-intro .bold-hero * { animation-play-state: paused !important; }
+.intro { overflow: hidden; background: radial-gradient(90% 60% at 50% 45%, #5a3c30, #3b2118 60%, #2a1711) !important; color: var(--ivory); cursor: pointer; will-change: transform; }
+.intro svg { position: absolute; left: 50%; height: auto; transform: translateX(-50%); overflow: visible; fill: currentColor; stroke: none; }
+.intro mask path { fill: none; }
+.intro i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 12%, #FBF3EA 34%, #E4D0C2 68%, #B99C8C 100%); box-shadow: 0 5px 10px -2px rgba(20, 10, 6, .55); }
