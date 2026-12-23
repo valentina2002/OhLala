@@ -219,6 +219,22 @@
     if (e.target.closest('[data-quick]')) { e.preventDefault(); openModal(p); }
   });
 
+  // Touch screens have no hover: the second photo shows on the card under the finger, also while
+  // scrolling, and stays after lifting it until another spot is touched.
+  let peeked = null;
+  const peek = (e) => {
+    const f = e.touches[0];
+    const media = document.elementFromPoint(f.clientX, f.clientY)?.closest('.card__media') || null;
+    if (media === peeked) return;
+    peeked?.classList.remove('is-peek');
+    media?.classList.add('is-peek');
+    peeked = media;
+  };
+  document.addEventListener('touchstart', peek, { passive: true });
+  document.addEventListener('touchmove', peek, { passive: true });
+  // Resting the finger on a photo should not open the browser's link menu over it
+  document.addEventListener('contextmenu', (e) => { if (peeked && peeked.contains(e.target)) e.preventDefault(); });
+
   /* ---------- Dialogs ---------- */
   let current = null, size = null, lastFocus = null, openEl = null;
   const overlay = () => $('#overlay');

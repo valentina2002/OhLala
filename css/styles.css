@@ -358,6 +358,8 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
 .card__media { display: block; }
 .card__img--alt { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease), transform .9s var(--ease); }
 @media (hover: hover) { .card:hover .card__img--alt { opacity: 1; } }
+.card__media.is-peek .card__img--alt { opacity: 1; transition-duration: .35s, .9s; }
+@media (hover: none) { .card__media { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
 .card__tag--out { background: var(--choco); color: var(--ivory); }
 .card__name a:hover { color: var(--rose-deep); }
 .card__fav svg { transition: fill .25s, stroke .25s; }
