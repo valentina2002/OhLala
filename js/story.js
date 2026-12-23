@@ -69,7 +69,8 @@
 
     // Giant type: each row slides opposite ways while it crosses the viewport
     rows.forEach(row => {
-      const r = row.getBoundingClientRect();
+      // Rows on the pinned stage don't move on screen, so they follow the whole section instead
+      const r = (row.closest('.story') || row).getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) return;
       const t = (vh - r.top) / (vh + r.height); // 0 entering → 1 leaving
       const dir = +row.dataset.row;
@@ -79,6 +80,9 @@
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
 
   setHeaderVar();
+  // The header shrinks on scroll: keep the stage right under it
+  const head = document.querySelector('.header');
+  if (head && 'ResizeObserver' in window) new ResizeObserver(() => { setHeaderVar(); request(); }).observe(head);
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', () => { setHeaderVar(); request(); });
   addEventListener('load', () => { setHeaderVar(); request(); });

@@ -48,7 +48,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 }
 .announce__track { display: inline-flex; gap: 48px; padding-left: 48px; animation: marquee 38s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.header { position: sticky; top: 0; z-index: 40; background: rgba(247, 242, 233, .94); backdrop-filter: blur(10px); transition: box-shadow .3s; }
+.header { position: sticky; top: 0; z-index: 40; background: rgba(247, 242, 233, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .3s; }
 .header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
 .header__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
 .header.is-scrolled .logo__mark { height: 58px; }
@@ -619,7 +619,7 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   position: absolute; left: 50%; top: 13%; margin: 0; z-index: 1; white-space: nowrap;
   transform: translateX(-50%);
   font: 400 clamp(150px, 27vw, 430px)/.78 var(--serif); letter-spacing: -.01em;
-  color: rgba(247, 242, 233, .94); user-select: none;
+  color: rgba(247, 242, 233, .94); -webkit-user-select: none; user-select: none;
 }
 .bold-hero__word span { display: inline-block; animation: letterUp 1.2s var(--ease-out) both; }
 .bold-hero__word span:nth-child(2) { animation-delay: .08s; }
@@ -698,7 +698,7 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
 .co__check svg { stroke-dashoffset: 0; animation: drawIn .6s .3s var(--ease-out) both; }
 @keyframes drawIn { from { stroke-dashoffset: 30; } }
 /* Hero fit tweaks */
-.bold-hero { min-height: clamp(560px, calc(100svh - 182px), 880px); }
+.bold-hero { min-height: clamp(560px, calc(100vh - 182px), 880px); min-height: clamp(560px, calc(100svh - 182px), 880px); }
 .bold-hero__word { left: 45%; font-size: clamp(140px, 21.5vw, 360px); top: 14%; }
 .bold-hero__model { left: 45%; }
 .bold-hero .btn--light { white-space: nowrap; font-size: 11px; letter-spacing: .14em; gap: 12px; padding: 14px 20px; }
@@ -741,7 +741,7 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
    Phase 4 — Product story on scroll (Pearl Trench) + giant moving type
    ===================================================================== */
 .story { position: relative; height: 420vh; background: radial-gradient(110% 80% at 50% 40%, #6b4c3d 0%, #4a3027 50%, #2c1a14 100%); color: var(--ivory); }
-.story__sticky { position: sticky; top: var(--hdr, 0px); height: calc(100svh - var(--hdr, 0px)); overflow: hidden; display: grid; place-items: center; }
+.story__sticky { position: sticky; top: var(--hdr, 0px); height: calc(100vh - var(--hdr, 0px)); overflow: hidden; display: grid; place-items: center; }
 .story__rows { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 2vh; pointer-events: none; }
 .story__row, .band__row { margin: 0; white-space: nowrap; font: 400 clamp(64px, 11vw, 170px)/1 var(--serif); text-transform: uppercase; letter-spacing: .02em; }
 .story__row span, .band__row span { display: inline-block; will-change: transform; transform: translate3d(-20%, 0, 0); }
@@ -785,7 +785,7 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
 @media (max-width: 760px) {
   .story { height: 380vh; }
   .story__head { top: 4%; left: 24px; right: 24px; }
-  .story__frame { height: auto; width: min(78vw, 56svh); margin-top: 4svh; }
+  .story__frame { height: auto; width: min(78vw, 56vh); margin-top: 4vh; }
   .story__note, .story__note--r, .story__end {
     left: 24px; right: 24px; top: auto; bottom: 7%; width: auto; margin: 0; text-align: left;
     padding: 16px 18px; border-radius: 14px; background: rgba(44, 26, 20, .55);
@@ -826,7 +826,7 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
   background: radial-gradient(circle, rgba(201, 163, 177, .28) 0%, rgba(215, 185, 169, .14) 45%, transparent 70%);
   transform: translate(-50%, -50%); animation: cineBreathe 8s ease-in-out infinite alternate; }
 @keyframes cineBreathe { to { transform: translate(-50%, -50%) scale(1.1); opacity: .75; } }
-.cine__word { position: absolute; left: 50%; bottom: -4vw; white-space: nowrap; pointer-events: none; user-select: none;
+.cine__word { position: absolute; left: 50%; bottom: -4vw; white-space: nowrap; pointer-events: none; -webkit-user-select: none; user-select: none;
   font: 400 21vw/.8 var(--serif); letter-spacing: -.02em; color: transparent;
   -webkit-text-stroke: 1px rgba(247, 242, 233, .08);
   background: linear-gradient(180deg, rgba(247, 242, 233, .14) 0%, transparent 70%); -webkit-background-clip: text; background-clip: text;
@@ -1078,3 +1078,31 @@ body.is-leaving { opacity: 0; transition-duration: .25s; }
 fieldset[hidden], details[hidden] { display: none; }
 .fsizes { grid-template-columns: repeat(3, 1fr); }
 .fsizes button[data-size="O/S"] { grid-column: 1 / -1; }
+
+/* =====================================================================
+   Cross-device fixes (iOS, Android, Mac)
+   ===================================================================== */
+/* svh inside var() has no per-property fallback, so older browsers keep the vh values above */
+@supports (height: 100svh) {
+  .story__sticky { height: calc(100svh - var(--hdr, 0px)); }
+  /* Photo sized to the room left between the title and the note, also with Safari's bars showing */
+  @media (max-width: 760px) { .story__frame { width: min(78vw, (100svh - var(--hdr, 0px) - 270px) * .75); margin-top: 48px; } }
+}
+/* iOS zooms the page into any field below 16px */
+@media (hover: none) and (pointer: coarse) {
+  input, select, textarea, .newsletter__form input, .search input, .sort select,
+  .field input, .field select, .field textarea { font-size: 16px; }
+}
+/* The footer sits behind the page (position: fixed): don't paint its glow until it is on screen */
+.cine.is-off .cine__word, .cine.is-off .cine__glow, .cine.is-off .cine__marquee { visibility: hidden; }
+/* Same soft glow without filter: blur(), which made Safari drop frames in the footer */
+.cine__glow { filter: none; width: 110vw; height: 90%;
+  background: radial-gradient(closest-side, rgba(201, 163, 177, .2) 0%, rgba(205, 170, 175, .13) 35%, rgba(215, 185, 169, .05) 68%, transparent 100%); }
+/* A shadow filter on the moving hero photo is redrawn on every scroll frame in Safari */
+.bold-hero__model { filter: none; }
+/* Over the dark footer, links must not show through the header */
+.at-footer .header { background: var(--ivory); }
+@media (max-width: 760px) {
+  .story__end { padding: 12px 16px; }
+  .story__end .btn { padding: 12px 14px; font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; }
+}

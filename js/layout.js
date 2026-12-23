@@ -327,7 +327,7 @@
       l.qty += d; if (l.qty < 1) bag.splice(q.dataset.i, 1); saveBag();
     }
     if (rm) { bag.splice(rm.dataset.rm, 1); saveBag(); }
-    if (e.target.closest('.bag-btn')) show($('#drawer'));
+    if (e.target.closest('.bag-btn')) { $('#toast').classList.remove('is-show'); show($('#drawer')); }
   });
 
   /* ---------- Motion helpers ---------- */
@@ -373,7 +373,10 @@
 
   /* ---------- Header, search, menu, newsletter ---------- */
   const header = $('.header');
-  addEventListener('scroll', () => header?.classList.toggle('is-scrolled', scrollY > 40), { passive: true });
+  // Two thresholds: shrinking the header moves the page a little, and a single one could make it flicker
+  addEventListener('scroll', () => {
+    if (scrollY > 80) header?.classList.add('is-scrolled'); else if (scrollY < 20) header?.classList.remove('is-scrolled');
+  }, { passive: true });
   const menuBtn = $('.menu-btn'), nav = $('#mainNav');
   menuBtn?.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); menuBtn.setAttribute('aria-expanded', o); });
   const sBtn = $('.search-btn'), sForm = $('#searchForm');
@@ -416,7 +419,12 @@
     };
     fit(); onScroll();
     langListeners.push(() => requestAnimationFrame(() => { fit(); onScroll(); }));
-    addEventListener('resize', () => { fit(); onScroll(); });
+    // Phone address bars resize the window while scrolling: only refit when the layout really changes
+    let vw = innerWidth, vh = innerHeight;
+    addEventListener('resize', () => {
+      if (innerWidth !== vw || Math.abs(innerHeight - vh) > 130) { vw = innerWidth; vh = innerHeight; fit(); }
+      onScroll();
+    });
     addEventListener('load', () => { fit(); onScroll(); });
     addEventListener('scroll', onScroll, { passive: true });
     cine.addEventListener('click', (e) => {
