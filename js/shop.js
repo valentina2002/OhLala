@@ -7,9 +7,9 @@
   $('#fPrice').closest('fieldset').hidden = !priced;
   if (!priced) document.querySelectorAll('#sortSel option[value=low], #sortSel option[value=high]').forEach(o => o.remove());
   const PRICES = [
-    { key: 'u80', test: p => p.price < 80, label: () => t('shop.under', { n: 80 }) },
-    { key: '80-120', test: p => p.price >= 80 && p.price <= 120, label: () => '$80 – $120' },
-    { key: 'o120', test: p => p.price > 120, label: () => t('shop.over', { n: 120 }) }
+    { key: 'u30', test: p => p.price < 30, label: () => t('shop.under', { n: 30 }) },
+    { key: '30-50', test: p => p.price >= 30 && p.price < 50, label: () => '$30 – $50' },
+    { key: 'o50', test: p => p.price >= 50, label: () => t('shop.over', { n: 50 }) }
   ];
 
   const qs = new URLSearchParams(location.search);
@@ -20,6 +20,7 @@
     price: qs.get('price') || '', stock: qs.get('stock') === '1', sort: qs.get('sort') || 'featured'
   };
 
+  if (!PRICES.some(x => x.key === state.price)) state.price = '';
   if (!priced) { state.price = ''; if (['low', 'high'].includes(state.sort)) state.sort = 'featured'; }
 
   function syncURL() {
