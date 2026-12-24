@@ -3,7 +3,7 @@
 window.OL_CONFIG = {
   // WhatsApp number in international format, digits only (e.g. "17025551234" for +1 702 555 1234).
   // While empty, the order page shows the message ready to copy instead of opening WhatsApp.
-  whatsapp: '',
+  whatsapp: '17252660694',
   currency: 'USD'
 };
 
